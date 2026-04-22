@@ -104,35 +104,6 @@ Staff submits ticket
 └── requirements.txt
 ```
 
----
-
-## Getting Started
-
-### Prerequisites
-- Python 3.11+
-- An Anthropic API key — get one at [console.anthropic.com](https://console.anthropic.com)
-
-### Installation
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/your-username/it-helpdesk-automation.git
-cd it-helpdesk-automation
-
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Add your API key
-echo "ANTHROPIC_API_KEY=your_key_here" > .env
-
-# 4. Seed demo data (optional)
-python seed.py
-
-# 5. Start the server
-python -m uvicorn backend.main:app --reload
-```
-
-Open **http://localhost:8000**
 
 ---
 
