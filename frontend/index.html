@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Helpdesk — Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="/">
+    <div class="brand-icon">🎧</div>
+    IT Helpdesk
+  </a>
+  <div class="navbar-right">
+    <a href="/submit.html" class="btn btn-primary btn-sm">+ New Ticket</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <div>
+      <h1>Ticket Queue</h1>
+      <div class="page-header-sub" id="last-updated">Loading…</div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card s-indigo">
+      <div class="stat-icon indigo">🎫</div>
+      <div class="stat-info"><div class="label">Total Tickets</div><div class="value" id="stat-total">—</div></div>
+    </div>
+    <div class="stat-card s-blue">
+      <div class="stat-icon blue">📬</div>
+      <div class="stat-info"><div class="label">Open</div><div class="value" id="stat-open">—</div></div>
+    </div>
+    <div class="stat-card s-red">
+      <div class="stat-icon red">🔥</div>
+      <div class="stat-info"><div class="label">High / Critical</div><div class="value" id="stat-urgent">—</div></div>
+    </div>
+    <div class="stat-card s-green">
+      <div class="stat-icon green">✅</div>
+      <div class="stat-info"><div class="label">Resolved</div><div class="value" id="stat-resolved">—</div></div>
+    </div>
+  </div>
+
+  <!-- Toolbar + Filters -->
+  <div class="toolbar">
+    <div class="filters">
+      <select id="filter-status" onchange="applyFilters()">
+        <option value="">All Statuses</option>
+        <option value="open">Open</option>
+        <option value="in_progress">In Progress</option>
+        <option value="resolved">Resolved</option>
+        <option value="closed">Closed</option>
+      </select>
+      <select id="filter-urgency" onchange="applyFilters()">
+        <option value="">All Urgencies</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <select id="filter-category" onchange="applyFilters()">
+        <option value="">All Categories</option>
+        <option value="hardware">Hardware</option>
+        <option value="software">Software</option>
+        <option value="network">Network</option>
+        <option value="access">Access</option>
+        <option value="general">General</option>
+      </select>
+      <button class="btn btn-secondary btn-sm" onclick="resetFilters()">Reset</button>
+    </div>
+    <span class="text-muted" id="ticket-count"></span>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table id="tickets-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Issue</th>
+          <th>Category</th>
+          <th>Urgency</th>
+          <th>Assigned Queue</th>
+          <th>Status</th>
+          <th>Submitted</th>
+        </tr>
+      </thead>
+      <tbody id="tickets-body">
+        <tr><td colspan="7">
+          <div class="empty-state">
+            <div class="empty-icon">⏳</div>
+            <h3>Loading tickets…</h3>
+          </div>
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div style="flex:1;min-width:0;">
+        <div class="modal-meta" id="modal-meta"></div>
+        <h2 id="modal-title">Ticket Detail</h2>
+        <div class="modal-submitter" id="modal-submitter"></div>
+      </div>
+      <button class="btn btn-ghost" onclick="closeModal()" style="flex-shrink:0;font-size:16px;">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="modal-section">
+        <div class="modal-section-label">Description</div>
+        <p id="modal-description"></p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="modal-section">
+        <div class="modal-section-label">🤖 AI Classification</div>
+        <div class="ai-box" id="modal-ai"></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-label">💬 Suggested Response</div>
+        <div class="response-box" id="modal-response">
+          <button class="btn btn-secondary btn-sm copy-btn" onclick="copyResponse()">Copy</button>
+          <p id="modal-response-text"></p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="modal-section">
+        <div class="modal-section-label">Update Status</div>
+        <div class="status-row">
+          <select id="modal-status-select">
+            <option value="open">Open</option>
+            <option value="in_progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="saveStatus()">Save Status</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

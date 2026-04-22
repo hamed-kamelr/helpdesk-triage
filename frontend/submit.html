@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Helpdesk — Submit Ticket</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="/">
+    <div class="brand-icon">🎧</div>
+    IT Helpdesk
+  </a>
+  <div class="navbar-right">
+    <a href="/" class="nav-link">← Back to Dashboard</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="submit-hero">
+    <div class="hero-icon">🎫</div>
+    <h1>Submit a Support Ticket</h1>
+    <p>Describe your issue and our AI will classify, prioritise, and draft a response automatically.</p>
+  </div>
+
+  <div class="form-card">
+    <form id="ticket-form" onsubmit="submitTicket(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input id="name" type="text" placeholder="e.g. Alex Johnson" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Work Email</label>
+          <input id="email" type="email" placeholder="you@company.com" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="title">Issue Summary <span class="hint">— be specific</span></label>
+        <input id="title" type="text" placeholder="e.g. Cannot connect to VPN after Windows update" required />
+      </div>
+      <div class="form-group">
+        <label for="description">Full Description <span class="hint">— include error messages, steps taken, affected devices</span></label>
+        <textarea id="description" placeholder="Describe the issue in detail. Include:&#10;• What you were doing when it happened&#10;• Any error messages you see&#10;• What you have already tried" required></textarea>
+      </div>
+      <div class="submit-btn-wrap">
+        <button class="btn btn-primary" type="submit" id="submit-btn" style="width:100%;justify-content:center;padding:11px;">
+          Submit Ticket
+        </button>
+      </div>
+      <p style="text-align:center;margin-top:12px;font-size:12px;color:var(--text-muted);">
+        AI classification and a suggested response will be generated automatically.
+      </p>
+    </form>
+  </div>
+
+  <div id="result-area"></div>
+
+</div>
+
+<script src="/js/submit.js"></script>
+</body>
+</html>
